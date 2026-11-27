@@ -1326,3 +1326,16 @@ section[id]{scroll-margin-top:88px}
   .arrival-hero,
   .hero-content { min-height: 0 !important; }
 }
+
+
+/* Keep the founder caption clearly below the offset image-frame border. */
+.handover-figure figcaption {
+  position: relative;
+  z-index: 1;
+  margin-top: 42px;
+}
+@media (max-width: 767px) {
+  .handover-figure figcaption {
+    margin-top: 32px;
+  }
+}
