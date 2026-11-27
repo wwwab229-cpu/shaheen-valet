@@ -1328,15 +1328,20 @@ section[id]{scroll-margin-top:88px}
 }
 
 
-/* Keep the founder caption clearly below the offset image-frame border. */
+/* Position the founder caption slightly to the right, below the frame, with stronger emphasis. */
 .handover-figure figcaption {
   position: relative;
   z-index: 1;
   margin-top: 64px;
+  margin-left: 24px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: .12em;
 }
 @media (max-width: 767px) {
   .handover-figure figcaption {
     margin-top: 54px;
+    margin-left: 16px;
+    font-size: 10px;
   }
 }
