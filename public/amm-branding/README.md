@@ -1,0 +1,1 @@
+Upload the AMM Data Solutions PNG logo into this folder. The footer will display it beneath the text 'Managed by'.
