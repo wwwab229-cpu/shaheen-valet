@@ -1333,7 +1333,7 @@ section[id]{scroll-margin-top:88px}
   position: relative;
   z-index: 1;
   margin-top: 64px;
-  margin-left: 38px;
+  margin-left: 58px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
@@ -1341,7 +1341,7 @@ section[id]{scroll-margin-top:88px}
 @media (max-width: 767px) {
   .handover-figure figcaption {
     margin-top: 54px;
-    margin-left: 24px;
+    margin-left: 38px;
     font-size: 11px;
   }
 }
