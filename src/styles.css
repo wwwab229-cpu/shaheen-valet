@@ -1301,3 +1301,28 @@ section[id]{scroll-margin-top:88px}
   .footer-agency-credit { align-items: flex-start; text-align: left; }
   .footer-agency-credit img { width: 104px; }
 }
+
+
+/* Tighten the hero box below the Karachi / founder signature on mobile. */
+@media (max-width: 680px) {
+  .arrival-hero {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden;
+  }
+  .hero-content {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 22px;
+    padding-bottom: 34px;
+  }
+  .hero-bottom {
+    margin-top: 34px !important;
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 380px) {
+  .arrival-hero,
+  .hero-content { min-height: 0 !important; }
+}
