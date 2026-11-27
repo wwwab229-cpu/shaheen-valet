@@ -1332,10 +1332,11 @@ section[id]{scroll-margin-top:88px}
 .handover-figure figcaption {
   position: relative;
   z-index: 1;
-  margin-top: 42px;
+  margin-top: 64px;
+  font-weight: 700;
 }
 @media (max-width: 767px) {
   .handover-figure figcaption {
-    margin-top: 32px;
+    margin-top: 54px;
   }
 }
