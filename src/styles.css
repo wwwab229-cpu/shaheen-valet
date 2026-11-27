@@ -1258,49 +1258,46 @@ section[id]{scroll-margin-top:88px}
 }
 
 
-/* Simple text-only footer credit for AMM Data Solutions. */
+/* Compact AMM Data Solutions footer logo credit. */
 .footer-agency-credit {
   display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 5px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   padding: 0;
   margin: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
   color: var(--dark-muted);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.4;
+  text-align: center;
 }
 .footer-agency-credit a {
   display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
   text-decoration: none;
-  transition: color .2s ease;
+  transition: opacity .2s ease;
 }
-.footer-agency-credit a:hover {
-  color: var(--primary-foreground);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+.footer-agency-credit a:hover { opacity: .82; }
 .footer-agency-credit a:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: 5px;
   border-radius: 2px;
 }
-.footer-agency-credit a span {
-  display: inline-block;
-  font-size: .95em;
-  line-height: 1;
+.footer-agency-credit img {
+  display: block;
+  width: 112px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 @media (max-width: 680px) {
   .footer-bottom { align-items: flex-start; }
-  .footer-agency-credit { flex-basis: auto; font-size: 11px; }
-  .footer-agency-credit a { font-size: 12px; }
+  .footer-agency-credit { align-items: flex-start; text-align: left; }
+  .footer-agency-credit img { width: 104px; }
 }
