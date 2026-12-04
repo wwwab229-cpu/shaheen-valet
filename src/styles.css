@@ -1424,3 +1424,16 @@ section[id]{scroll-margin-top:88px}
     width: 82px;
   }
 }
+
+
+/* Final AMM footer credit scale adjustment. */
+.footer-agency-credit img {
+  width: 64px !important;
+  max-width: 64px;
+}
+@media (max-width: 680px) {
+  .footer-agency-credit img {
+    width: 58px !important;
+    max-width: 58px;
+  }
+}
