@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Menu, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Contact } from "@/components/site/contact";
@@ -18,50 +18,20 @@ export const Route = createFileRoute("/")({
 });
 const NAV = [{ href: "#about", label: "Our perspective" }, { href: "#services", label: "Services" }, { href: "#venues", label: "Venue index" }, { href: "#process", label: "The experience" }];
 function Wordmark() {
-  return <a href="#top" className="wordmark" aria-label="Shaheen Valet — back to top"><img className="brand-logo-slot" src="/images/Meta_AI_shaheen_valet_logo_transparent_20261107_183412.png" alt="Shaheen Valet Parking Services official eagle logo" /><span>SHAHEEN<span className="wordmark-sub">VALET</span></span></a>;
+  return <a href="#top" className="wordmark" aria-label="Shaheen Valet — back to top"><img className="brand-logo-slot" src="/images/Meta_AI_shaheen_valet_logo_transparent_20261107_183412.png" alt="Shaheen Valet Parking Services official eagle logo" loading="eager" decoding="async" fetchPriority="high" /><span>SHAHEEN<span className="wordmark-sub">VALET</span></span></a>;
 }
 function Header() {
   const [open, setOpen] = useState(false);
   return <header className="site-header"><div className="header-inner"><Wordmark /><nav className="desktop-nav" aria-label="Main">{NAV.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}</nav><Button asChild variant="editorial" className="header-contact"><a href="#contact">Contact</a></Button><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></div>{open && <nav id="mobile-nav" aria-label="Mobile" className="mobile-nav">{[...NAV, { href: "#contact", label: "Let’s talk" }].map(item => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>)}</nav>}</header>;
 }
 function Hero() {
-  return <section id="top" className="arrival-hero"><img src={arrivalImage} alt="Reserved image area — upload approved Shaheen Valet hero photograph" width={1920} height={1280} fetchPriority="high" className="hero-photo" /><div className="hero-shade" /><div className="hero-content page-shell"><div className="hero-meta"><span>THE FIRST IMPRESSION, REIMAGINED.</span><span>KARACHI · PAKISTAN</span></div><div className="hero-brand-lockup"><span className="hero-orbit" aria-hidden="true">SV</span><div><h1>Shaheen Valet<span className="brand-period">.</span></h1><span className="hero-brand-caption">A MORE CONSIDERED WAY TO ARRIVE</span></div></div><h2 className="hero-statement">Make every<br /><em>arrival matter.</em></h2><div className="hero-proofline"><span>01 / HOSPITALITY</span><span>02 / EVENTS</span><span>03 / EVERY WELCOME</span></div><div className="hero-bottom"><div><p>Professional valet parking for<br />hospitality, venues & events in Karachi.</p><Button asChild variant="editorial" className="hero-cta"><a href="#contact">Plan your arrival</a></Button></div><div className="hero-signature"><span>KARACHI, PAKISTAN</span><span>Founded by Muhammad Asif · 15 years in valet services</span></div></div></div></section>;
+  return <section id="top" className="arrival-hero"><img src={arrivalImage} alt="Shaheen Valet arrival and valet parking service in Karachi" width={1920} height={1280} loading="eager" decoding="async" fetchPriority="high" className="hero-photo" /><div className="hero-shade" /><div className="hero-content page-shell"><div className="hero-meta"><span>THE FIRST IMPRESSION, REIMAGINED.</span><span>KARACHI · PAKISTAN</span></div><div className="hero-brand-lockup"><span className="hero-orbit" aria-hidden="true">SV</span><div><h1>Shaheen Valet<span className="brand-period">.</span></h1><span className="hero-brand-caption">A MORE CONSIDERED WAY TO ARRIVE</span></div></div><h2 className="hero-statement">Make every<br /><em>arrival matter.</em></h2><div className="hero-proofline"><span>01 / HOSPITALITY</span><span>02 / EVENTS</span><span>03 / EVERY WELCOME</span></div><div className="hero-bottom"><div><p>Professional valet parking for<br />hospitality, venues & events in Karachi.</p><Button asChild variant="editorial" className="hero-cta"><a href="#contact">Plan your arrival</a></Button></div><div className="hero-signature"><span>KARACHI, PAKISTAN</span><span>Founded by Muhammad Asif · 15 years in valet services</span></div></div></div></section>;
 }
 function AnimatedCount({ value }: { value: number }) {
-  const [count, setCount] = useState(0);
-  const countRef = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const node = countRef.current;
-    if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(value);
-      return;
-    }
-    let frame = 0;
-    let started = false;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || started) return;
-      started = true;
-      const start = performance.now();
-      const duration = 1500;
-      const tick = (now: number) => {
-        const progress = Math.min((now - start) / duration, 1);
-        setCount(Math.floor(progress * value));
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-      observer.disconnect();
-    }, { threshold: 0.25 });
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
-  return <span ref={countRef} aria-label={String(value)}>{count}</span>;
+  return <span aria-label={String(value)}>{value}</span>;
 }
 function About() {
-  return <section id="about" className="perspective-section"><div className="page-shell"><div className="perspective-intro reveal"><h2>Hospitality begins<br />before <em>the door.</em></h2><p>A welcome isn’t just what happens inside.<br />It starts at the kerb. With a gesture.<br />With someone ready to receive you.</p></div><div className="founder-layout"><figure className="handover-figure reveal"><img src={handoverImage} width={1024} height={1280} loading="lazy" alt="Muhammad Asif, founder of Shaheen Valet Service" /><figcaption>FOUNDER PROFILE / ASIF</figcaption></figure><div className="founder-copy reveal"><span className="small-label founder-kicker">THE FOUNDER / THE POINT OF VIEW</span><div className="founder-nameplate"><span className="founder-index">01 — LEADERSHIP</span><h3>Meet<br /><em className="founder-typed-name">Muhammad Asif.</em></h3><span className="founder-role">FOUNDER · SHAHEEN VALET</span></div><p className="founder-lead">“A guest’s experience begins before they step through the door.”</p><p>With 15 years of experience in valet services, Muhammad Asif understands how the arrival experience can shape a guest’s first impression. He brings a venue-first perspective to planning valet arrangements — considering the entrance, the flow of vehicles and the welcome each guest receives.</p><p>His approach is grounded in a simple idea: valet service should feel like part of the hospitality, not an interruption to it. Every venue has its own character, and the service should respect it.</p><div className="founder-principles"><div><span>01</span><strong>Thoughtful arrivals</strong><small>Respect the first moment of every visit.</small></div><div><span>02</span><strong>Venue understanding</strong><small>Plan around the setting, flow and timing.</small></div><div><span>03</span><strong>Guest-first service</strong><small>Keep the welcome courteous and clear.</small></div></div><a href="#contact" className="text-link">Speak with Shaheen Valet</a><div className="founder-proof-stats"><div className="founder-proof-stat"><span className="founder-number">15<span>years</span></span><span><strong>Experience in valet services</strong><small>Founder-led perspective</small></span></div><div className="founder-proof-stat"><span className="founder-number"><AnimatedCount value={100} /><span>+</span></span><span><strong>Team members</strong><small>Supporting valet operations</small></span></div></div></div></div></div></section>;
+  return <section id="about" className="perspective-section"><div className="page-shell"><div className="perspective-intro reveal"><h2>Hospitality begins<br />before <em>the door.</em></h2><p>A welcome isn’t just what happens inside.<br />It starts at the kerb. With a gesture.<br />With someone ready to receive you.</p></div><div className="founder-layout"><figure className="handover-figure reveal"><img src={handoverImage} width={1024} height={1280} loading="eager" decoding="async" alt="Muhammad Asif, founder of Shaheen Valet Service" /><figcaption>FOUNDER PROFILE / ASIF</figcaption></figure><div className="founder-copy reveal"><span className="small-label founder-kicker">THE FOUNDER / THE POINT OF VIEW</span><div className="founder-nameplate"><span className="founder-index">01 — LEADERSHIP</span><h3>Meet<br /><em className="founder-typed-name">Muhammad Asif.</em></h3><span className="founder-role">FOUNDER · SHAHEEN VALET</span></div><p className="founder-lead">“A guest’s experience begins before they step through the door.”</p><p>With 15 years of experience in valet services, Muhammad Asif understands how the arrival experience can shape a guest’s first impression. He brings a venue-first perspective to planning valet arrangements — considering the entrance, the flow of vehicles and the welcome each guest receives.</p><p>His approach is grounded in a simple idea: valet service should feel like part of the hospitality, not an interruption to it. Every venue has its own character, and the service should respect it.</p><div className="founder-principles"><div><span>01</span><strong>Thoughtful arrivals</strong><small>Respect the first moment of every visit.</small></div><div><span>02</span><strong>Venue understanding</strong><small>Plan around the setting, flow and timing.</small></div><div><span>03</span><strong>Guest-first service</strong><small>Keep the welcome courteous and clear.</small></div></div><a href="#contact" className="text-link">Speak with Shaheen Valet</a><div className="founder-proof-stats"><div className="founder-proof-stat"><span className="founder-number">15<span>years</span></span><span><strong>Experience in valet services</strong><small>Founder-led perspective</small></span></div><div className="founder-proof-stat"><span className="founder-number"><AnimatedCount value={100} /><span>+</span></span><span><strong>Team members</strong><small>Supporting valet operations</small></span></div></div></div></div></div></section>;
 }
 function Services() {
   const [active, setActive] = useState<number | null>(0);
@@ -83,13 +53,5 @@ function Footer() {
   return <footer className="site-footer"><div className="page-shell"><div className="footer-top"><Wordmark /><a href="#top" className="text-link">Back to the beginning</a></div><div className="footer-statement" aria-hidden="true">A warm welcome<span>starts here.</span></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Shaheen Valet</span><span>Karachi, Sindh, Pakistan</span><div className="footer-agency-credit"><span>Managed by</span><a href="https://amm-data-solutions-new.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Managed by AMM Data Solutions — visit website"><img src="/amm-branding/AMM_White_GoldLine_Transparent.png" alt="AMM Data Solutions" loading="lazy" /></a></div></div></div></footer>;
 }
 function Index() {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const elements = root.current?.querySelectorAll(".reveal, .section-label, .service-row, .venue-index li, .contact-option, .process-panel");
-    if (!elements || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("revealed"); observer.unobserve(entry.target); } }), { threshold: 0.08 });
-    elements.forEach(element => { element.classList.add("will-reveal"); observer.observe(element); });
-    return () => observer.disconnect();
-  }, []);
-  return <div ref={root}><a href="#main" className="skip-link">Skip to content</a><Header /><main id="main"><Hero /><About /><Services /><Venues /><Experience /><Contact /></main><Footer /></div>;
+  return <div><a href="#main" className="skip-link">Skip to content</a><Header /><main id="main"><Hero /><About /><Services /><Venues /><Experience /><Contact /></main><Footer /></div>;
 }
