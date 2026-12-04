@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#202832"/>
+  <rect x="2" y="2" width="60" height="60" rx="11" fill="none" stroke="#C6A96C" stroke-width="2"/>
+  <path d="M13 18c6-6 13-8 19-5 7-3 14-1 19 5-7-2-12-1-17 3l-2 3-2-3c-5-4-10-5-17-3z" fill="#C6A96C"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" letter-spacing="-2" fill="#F5F2EA">SV</text>
+  <path d="M17 53h30" stroke="#C6A96C" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
