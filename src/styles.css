@@ -1353,3 +1353,74 @@ section[id]{scroll-margin-top:88px}
 .founder-proof-stat .founder-number { display:inline-flex; align-items:baseline; flex:0 0 auto; gap:4px; white-space:nowrap; }
 .founder-proof-stat > span:last-child { min-width:0; flex:1 1 auto; }
 .founder-proof-stat strong { display:block; line-height:1.4; overflow-wrap:normal; }
+
+
+/* Founder proof stats: keep each figure and its explanation on separate lines
+   so the two proof points never collide at desktop, tablet, or mobile widths. */
+.founder-proof-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: 28px;
+}
+.founder-proof-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.founder-proof-stat .founder-number {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: clamp(48px, 5.2vw, 68px) !important;
+  line-height: 1.05;
+}
+.founder-proof-stat > span:last-child {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 5px;
+}
+.founder-proof-stat strong,
+.founder-proof-stat small {
+  display: block;
+  max-width: 28ch;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .founder-proof-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .founder-proof-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .founder-proof-stat .founder-number {
+    font-size: clamp(48px, 13vw, 64px) !important;
+  }
+  .founder-proof-stat > span:last-child {
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .founder-proof-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Slightly reduce the AMM Data Solutions footer mark without changing its asset. */
+.footer-agency-credit img {
+  width: 88px;
+}
+@media (max-width: 680px) {
+  .footer-agency-credit img {
+    width: 82px;
+  }
+}
