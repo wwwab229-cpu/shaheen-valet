@@ -1345,3 +1345,11 @@ section[id]{scroll-margin-top:88px}
     font-size: 11px;
   }
 }
+
+
+/* Performance pass: content is visible immediately; no scroll-reveal or typewriter delays. */
+.will-reveal,.revealed { opacity:1 !important; transform:none !important; transition:none !important; }
+.founder-typed-name { display:inline; white-space:normal; clip-path:none !important; border:0 !important; animation:none !important; padding-right:0 !important; }
+.founder-proof-stat .founder-number { display:inline-flex; align-items:baseline; flex:0 0 auto; gap:4px; white-space:nowrap; }
+.founder-proof-stat > span:last-child { min-width:0; flex:1 1 auto; }
+.founder-proof-stat strong { display:block; line-height:1.4; overflow-wrap:normal; }
